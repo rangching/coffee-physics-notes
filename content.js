@@ -112,14 +112,13 @@ window.UNITS = [
     tags: "比表面積、S/V = 6/d、脆性斷裂、雙峰粒徑、靜電",
     status: "planned", estDur: "約 13 分", segWord: "小節",
     sections: [
-      { t: 0, title: "片頭：調粗一格的差別" },
-      { t: 60, title: "為什麼要磨：縮短溶質要走的路" },
-      { t: 150, title: "球體幾何：S/V = 6/d" },
-      { t: 260, title: "熟豆是脆的：斷裂與雙峰分布" },
-      { t: 380, title: "14% 的細粉，三分之二的表面積" },
-      { t: 500, title: "磨盤與冷凍研磨" },
-      { t: 610, title: "靜電與羅斯水滴技巧" },
-      { t: 710, title: "研磨的取捨：不求消滅細粉，求窄化主峰" }
+      { t: 13, title: "為什麼要磨：一把粉，數十萬顆" },
+      { t: 90.8, title: "球體幾何：S/V = 6/d" },
+      { t: 203.1, title: "熟豆是脆的：斷裂與雙峰" },
+      { t: 321.2, title: "少量細粉，大半面積" },
+      { t: 447.6, title: "磨盤與冷凍" },
+      { t: 568.6, title: "靜電與羅斯水滴技巧" },
+      { t: 668.7, title: "取捨：窄化主峰" }
     ],
     formula: R`\frac{S}{V}=\frac{6}{d},\qquad \tau_{\text{diff}}\propto\frac{r^{2}}{D_{\text{eff}}},\quad r=\frac{d}{2}`,
     pre: [
