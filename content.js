@@ -655,10 +655,10 @@ window.UNITS = [
       { t: 70, title: "為什麼咖啡實驗容易騙人" },
       { t: 160, title: "實驗設計的四個原則" },
       { t: 270, title: "儀器的誤差：秤、溫度計、折射儀" },
-      { t: 380, title: "誤差怎麼傳播：誰是瓶頸" },
-      { t: 500, title: "三角測試要答對幾次" },
-      { t: 600, title: "故障診斷決策樹" },
-      { t: 690, title: "兩個除錯案例" }
+      { t: 379, title: "誤差怎麼傳播：誰是瓶頸" },
+      { t: 503.9, title: "三角測試要答對幾次" },
+      { t: 601.5, title: "故障診斷決策樹" },
+      { t: 693.7, title: "兩個除錯案例" }
     ],
     formula: R`\frac{\sigma_{\text{EY}}}{\text{EY}}=\sqrt{\left(\frac{\sigma_{\text{TDS}}}{\text{TDS}}\right)^{2}+\left(\frac{\sigma_{m_{\text{bev}}}}{m_{\text{bev}}}\right)^{2}+\left(\frac{\sigma_{m_{\text{dose}}}}{m_{\text{dose}}}\right)^{2}}`,
     pre: [
