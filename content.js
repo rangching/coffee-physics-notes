@@ -172,14 +172,13 @@ window.UNITS = [
     tags: "平流、擴散、Fick 定律、浸泡與滲濾、水溫、Péclet 數",
     status: "planned", estDur: "約 13 分", segWord: "小節",
     sections: [
-      { t: 0, title: "片頭：前 30 秒與最後 30 秒" },
       { t: 60, title: "兩種搬運：沖走與走出來" },
-      { t: 150, title: "階段一：表面的溶質被水流沖走" },
-      { t: 250, title: "階段二：孔隙裡的擴散與 Fick 定律" },
-      { t: 370, title: "浸泡與滲濾：濃度差決定一切" },
+      { t: 150.1, title: "階段一：表面被水流沖走" },
+      { t: 250, title: "階段二：孔隙裡的擴散" },
+      { t: 370.1, title: "浸泡與滲濾：濃度差決定一切" },
       { t: 480, title: "水溫的真相：2020 年的實驗" },
-      { t: 600, title: "Péclet 數：誰是瓶頸" },
-      { t: 700, title: "分段接取：自己驗證" }
+      { t: 600.5, title: "Péclet 數：誰是瓶頸" },
+      { t: 700.6, title: "分段接取：自己驗證" }
     ],
     formula: R`\frac{\partial C}{\partial t}=D_{\text{eff}}\nabla^{2}C,\qquad D_0=\frac{k_B T}{6\pi\mu r_h},\qquad Pe=\frac{v\,r}{D_{\text{eff}}}`,
     pre: [
@@ -232,14 +231,13 @@ window.UNITS = [
     tags: "總硬度 GH、總鹼度 KH、鎂離子、酸鹼緩衝、配水",
     status: "planned", estDur: "約 13 分", segWord: "小節",
     sections: [
-      { t: 0, title: "片頭：純水沖出來的扁咖啡" },
-      { t: 60, title: "水不只是載體，也是溶劑" },
-      { t: 150, title: "GH：鈣與鎂拉出風味分子" },
-      { t: 270, title: "為什麼家用軟水機會壞事" },
-      { t: 370, title: "KH：酸的緩衝器" },
-      { t: 490, title: "暫時硬度與水垢" },
-      { t: 580, title: "配水計算：混兌與母液" },
-      { t: 690, title: "自己的水，怎麼調" }
+      { t: 12, title: "水不只是載體" },
+      { t: 90, title: "GH：鈣與鎂" },
+      { t: 210, title: "軟水機的陷阱" },
+      { t: 302, title: "KH：酸的緩衝器" },
+      { t: 406, title: "加熱：暫時硬度與水垢" },
+      { t: 545, title: "配水：混兌與母液" },
+      { t: 700, title: "自己的水，怎麼調" }
     ],
     formula: R`\text{GH}=2.497\,[\text{Ca}^{2+}]+4.118\,[\text{Mg}^{2+}]\ \ (\text{ppm as CaCO}_3),\qquad f_{\text{tap}}=\frac{\text{KH}_{\text{target}}}{\text{KH}_{\text{tap}}}`,
     pre: [
@@ -293,14 +291,13 @@ window.UNITS = [
     tags: "茶壺效應、射流崩解、雷諾數、雪崩混合、濾杯幾何、Bypass",
     status: "planned", estDur: "約 13 分", segWord: "小節",
     sections: [
-      { t: 0, title: "片頭：同樣的水，不同的高度" },
-      { t: 60, title: "水為什麼會貼著壺嘴流：茶壺效應" },
-      { t: 160, title: "水柱的雷諾數" },
-      { t: 260, title: "水柱什麼時候會斷：崩解長度" },
-      { t: 380, title: "雪崩混合：水柱怎麼攪動粉床" },
-      { t: 490, title: "濾紙與濾杯幾何" },
-      { t: 600, title: "Bypass：沒經過粉的水" },
-      { t: 700, title: "注水高度的實用視窗" }
+      { t: 60.1, title: "水為什麼貼著壺嘴：茶壺效應" },
+      { t: 160.1, title: "水柱的雷諾數" },
+      { t: 260.2, title: "水柱什麼時候會斷：崩解長度" },
+      { t: 380.3, title: "雪崩混合：水柱怎麼翻動粉床" },
+      { t: 490.4, title: "濾紙與濾杯的幾何" },
+      { t: 600.2, title: "Bypass：沒穿過粉的水" },
+      { t: 700.1, title: "注水高度的實用視窗" }
     ],
     formula: R`Re=\frac{\rho\,v\,D}{\mu},\qquad f_{\text{bypass}}=1-\frac{\text{TDS}_{\text{total}}}{\text{TDS}_{\text{bed}}}`,
     pre: [
