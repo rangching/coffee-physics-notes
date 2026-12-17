@@ -312,6 +312,8 @@ code.ic{font-family:var(--f-mono);font-size:.9em;background:var(--bg);border:1px
 @media (max-width:520px),(pointer:coarse){
   /* 主要點擊目標 ≥ 44×44 */
   .btn,.btn.small{min-height:44px}
+  .rmain>a{display:inline-flex;align-items:center;min-height:44px}
+  table.gl td>a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
   nav.main a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
   .brand{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
   .sec-head a{display:inline-flex;align-items:center;min-height:44px}
@@ -531,7 +533,7 @@ function viewHome() {
       </div>
     </div>
     <div class="stage" aria-label="${esc(SERIES.heroLabel || "系列主視覺動畫")}"><!-- HERO：沖煮控制圖（startHero 函式） -->
-      <canvas id="heroCanvas" width="600" height="600"></canvas>
+      <canvas id="heroCanvas" width="600" height="600" role="img" aria-label="沖煮控制圖：橫軸萃取率、縱軸濃度，拖曳滑桿改變粉水比，關係線隨之移動"></canvas>
       <div class="ctrl"><span class="rlabel" id="tLabel">1:16</span><input id="tSlider" type="range" min="13" max="19" step="0.1" value="16" aria-label="粉水比（水的克數 ÷ 粉的克數）"><button class="btn small" id="playBtn">暫停</button></div>
       <div class="ends"><span>拖曳圖面或滑桿，改變粉水比</span><span>TDS = EY ÷ (R − LRR + EY)</span></div>
     </div>
@@ -620,7 +622,7 @@ function tabSheet(u, s) {
     ${s.preSaved ? `<span class="ok">✓ 前測已存下</span>` : `<button class="btn primary" data-act="savePre">存下前測</button>`}
   </div>
   <div class="card"><h3>這一集的 ${u.terms.length} 個詞</h3><p class="sub">這些詞已經做成背誦卡；全系列的詞可在術語表查。</p><div class="terms">${terms}</div></div>
-  <div class="card"><h3>練習：動手算一次</h3><p class="sub">${u.practice.intro}</p>${prac}</div>
+  <div class="card"><h3>練習：動手算一次</h3><p class="sub">${esc(u.practice.intro)}</p>${prac}</div>
   ${post}`;
 }
 
@@ -632,7 +634,7 @@ function tabVideo(u) {
   else player = `<div class="placeholder"><div class="ic" aria-hidden="true">▶</div><h3>${u.status === "done" ? "影片即將上架" : "影片製作中"}</h3>
       <p>${u.status === "done" ? "這一集已經完成剪輯，正在準備上架。" : "這一集還在製作中。"}上架後會直接在這裡播放，${u.segWord}時間軸也能點擊跳轉。</p>
       ${u.src ? `<div class="row" style="justify-content:center">${srcLinks(u, "btn small")}</div>` : ""}</div>`;
-  const list = u.sections.map((sec, i) => `<li><button ${live ? "" : "disabled"} data-act="seek" data-t="${times[i]}"><span class="ts">${fmt(times[i])}</span><span><span class="sl">${u.segWord} ${i + 1}／${N}</span>${esc(sec.title)}</span></button></li>`).join("");
+  const list = u.sections.map((sec, i) => `<li><button ${live ? "" : "disabled"} data-act="seek" data-t="${+times[i]}"><span class="ts">${fmt(times[i])}</span><span><span class="sl">${u.segWord} ${i + 1}／${N}</span>${esc(sec.title)}</span></button></li>`).join("");
   const links = [
     v.yt ? `<a class="btn small" href="https://www.youtube.com/watch?v=${v.yt}" target="_blank" rel="noopener noreferrer">在 YouTube 開啟 ↗</a>` : "",
     v.noVoice ? `<a class="btn small ghost" href="https://www.youtube.com/watch?v=${v.noVoice}" target="_blank" rel="noopener noreferrer">無旁白版 ↗</a>` : "",
@@ -674,7 +676,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-lab]"); if (!b) return;
   if (matchMedia("(max-width: 760px)").matches) { window.open(b.dataset.lab, "_blank", "noopener"); return; }  // 手機：內嵌太擠，開全螢幕
   const f = document.createElement("iframe");
-  f.src = b.dataset.lab; f.title = b.dataset.title || "互動實驗"; f.allow = "fullscreen"; f.allowFullscreen = true;
+  f.src = b.dataset.lab; f.title = b.dataset.title || "互動實驗"; f.allow = "fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
   b.parentElement.replaceChildren(f);
 });
 
@@ -756,10 +758,10 @@ function viewGlossary(q = "") {
   <div class="sec-head"><h2>術語表</h2><span class="dim" style="font-size:14px">全系列 ${rows.length} 個詞</span></div>
   <input class="search" id="gq" type="search" placeholder="搜尋中文、英文或描述…" value="${esc(q)}" aria-label="搜尋術語">
   <div style="overflow-x:auto"><table class="gl"><thead><tr><th>中文</th><th>English</th><th class="hide-s">${esc(SERIES.symLabel || "符號")}</th><th>意思</th><th>出現</th></tr></thead>
-  <tbody>${rows.map(t => `<tr data-s="${esc((t.zh + " " + t.en + " " + t.d + " " + (t.c || "")).toLowerCase())}"><td><b>${esc(t.zh)}</b></td><td class="mono" style="font-size:13px">${esc(t.en)}</td><td class="m hide-s">${termSym(t)}</td><td class="dim">${esc(t.d)}</td><td class="ep">${t.eps.map(u => `<a href="#${u.id}">EP${pad2(u.no)}</a>`).join("")}</td></tr>`).join("")}</tbody></table></div>`;
+  <tbody>${rows.map(t => `<tr data-s="${esc((t.zh + " " + t.en + " " + t.d + " " + (t.c || "")).toLowerCase())}"><td><b>${esc(t.zh)}</b></td><td class="mono" style="font-size:13px">${esc(t.en)}</td><td class="m hide-s">${termSym(t)}</td><td class="dim">${esc(t.d)}</td><td class="ep">${t.eps.map(u => `<a href="#${u.id}">EP${pad2(u.no)}</a>`).join("")}</td></tr>`).join("")}</tbody></table></div><p id="gempty" class="dim" hidden role="status">找不到符合的術語，換個關鍵字試試（中文、英文或符號都可以）。</p>`;
   math(app); decorateCode(app);
   const inp = document.getElementById("gq");
-  const filt = () => { const v = inp.value.trim().toLowerCase(); app.querySelectorAll("tbody tr").forEach(tr => tr.hidden = v && !tr.dataset.s.includes(v)); };
+  const filt = () => { const v = inp.value.trim().toLowerCase(); app.querySelectorAll("tbody tr").forEach(tr => tr.hidden = v && !tr.dataset.s.includes(v)); const ge = document.getElementById("gempty"); if (ge) ge.hidden = !!app.querySelector("tbody tr:not([hidden])"); };
   inp.addEventListener("input", filt); filt();
 }
 
